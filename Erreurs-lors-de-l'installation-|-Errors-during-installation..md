@@ -94,14 +94,13 @@ Vous n'êtes pas dans le bon dossier, ou vous n'avez pas indiqué le chemin comp
   sudo apt install ./afs_connexion.deb
   ```  
 
-- **Si le problème concerne l'utilisateur `_apt` (fréquent sur DEBIAN) :**  
-  1. Passez en root avec la commande :  
-     ```bash
-     su
-     ```  
-  2. Installez manuellement les dépendances (liste disponible dans le fichier `control` du dossier `DEBIAN`).  
-  3. Déplacez les fichiers manuellement dans leurs répertoires respectifs en tant qu'utilisateur normal.  
-     Consultez l'arborescence de l'archive ou du dépôt GitHub pour connaître les emplacements (ils partent tous de la racine `/` du système).  
+- **Si le problème concerne l'utilisateur `\_apt` :**  
+ 1. Déplacer le .deb dans */tmp* (cp marche aussi)
+    ```bash
+    mv ~/Téléchargements/afs_connexion.deb /tmp/
+ 2. Relancer la commande :
+    ```bash 
+    sudo apt install /tmp/afs_connexion.deb
 
 ---
 
@@ -191,11 +190,13 @@ You are not in the correct folder, or you did not specify the full path to the a
   sudo apt install ./afs_connexion.deb
   ```  
 
-- **If the issue concerns the `_apt` user (common on DEBIAN):**  
-  1. Switch to root with the command:  
-     ```bash
-     su
-     ```  
-  2. Manually install the dependencies (list available in the `control` file inside the `DEBIAN` folder).  
-  3. Move the files manually to their respective directories as a normal user.  
-     Refer to the archive’s or GitHub repository’s directory structure (all paths are relative to the system’s root `/`).  
+- **If the issue concerns the `_apt` user:**  
+  1. Move the `.deb` file to */tmp* (you can also use `cp`):
+    ```bash
+    mv ~/Downloads/afs_connexion.deb /tmp/
+    ```
+2. Run the install command again:
+    ```bash
+    sudo apt install /tmp/afs_connexion.deb
+    ```
+
